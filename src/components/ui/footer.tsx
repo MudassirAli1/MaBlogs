@@ -7,7 +7,7 @@ import Link from 'next/link';
 const Footer = () => {
   return (
     <div>
-      <footer className="bg-black text-white p-6">
+      <footer className="bg-black   text-white p-6">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center space-x-4">
             <Image src={Logo} alt="Logo" height={190} width={100} className="w-24 h-auto" />
