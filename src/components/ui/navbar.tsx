@@ -29,6 +29,7 @@ const Navbar = () => {
             <Link href="/Blog" className="p-1 hover:text-gray-400">Blog</Link>
             <Link href="/About" className="p-1 hover:text-gray-400">About</Link>
             <Link href="/Contact" className="p-1 hover:text-gray-400">Contact</Link>
+            <Link href="/Reviews" className="p-1 hover:text-gray-400">Reviews</Link>
             <span className='mx-2'><ModeToggle /></span>
           </div>
 

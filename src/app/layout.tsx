@@ -38,18 +38,43 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased relative min-h-screen bg-gradient-to-br from-black via-slate-900 to-black`}
       >
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-        <Navbar/>
-        {children}
+        {/* Animated Background */}
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+          {/* Animated Blobs */}
+          <div className="absolute top-20 -left-40 w-80 h-80 bg-white rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse" style={{animation: 'blob 7s infinite'}}></div>
+          <div className="absolute top-40 -right-40 w-80 h-80 bg-gray-400 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse" style={{animation: 'blob 7s infinite 2s'}}></div>
+          <div className="absolute -bottom-8 left-20 w-80 h-80 bg-gray-300 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse" style={{animation: 'blob 7s infinite 4s'}}></div>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10">
+          <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+          <Navbar/>
+          {children}
         <Footer/>
         </ThemeProvider>
+        </div>
+
+        <style>{`
+          @keyframes blob {
+            0%, 100% {
+              transform: translate(0, 0) scale(1);
+            }
+            33% {
+              transform: translate(30px, -50px) scale(1.1);
+            }
+            66% {
+              transform: translate(-20px, 20px) scale(0.9);
+            }
+          }
+        `}</style>
       </body>
     </html>
   );

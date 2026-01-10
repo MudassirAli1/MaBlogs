@@ -6,7 +6,7 @@ const contact = () => {
       <div className="max-w-2xl w-full text-center">
         <section className="mb-6">
           <h2 className="text-2xl mb-4">Contact Us</h2>
-          <div className="bg-white shadow-md rounded-lg p-6 shadow-black">
+          <div className="bg-black shadow-md rounded-lg p-6 shadow-white">
             <form className="flex flex-col space-y-4">
               <input
                 type="text"
@@ -28,7 +28,7 @@ const contact = () => {
               />
               <button
                 type="submit"
-                className="bg-blue-500 text-white p-2 rounded hover:bg-green-500 transition w-full"
+                className="bg-black border border-white text-white p-2 rounded hover:bg-gray-800 transition w-full"
               >
                 Drop Message
               </button>
